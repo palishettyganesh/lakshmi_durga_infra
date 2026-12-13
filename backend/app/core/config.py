@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     db_password: str
     jwt_secret: str
     jwt_issuer: str = "lakshmi-durga-interiors"
+    bootstrap_admin_email: str | None = None
+    bootstrap_admin_password: str | None = None
     frontend_origins: str = ""
     cloudinary_cloud_name: str | None = None
     cloudinary_api_key: str | None = None

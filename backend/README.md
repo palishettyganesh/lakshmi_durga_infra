@@ -17,8 +17,11 @@ Apply database migrations only after confirming the TiDB database is reachable:
 
 ```powershell
 alembic upgrade head
+py -m app.bootstrap_admin
 uvicorn app.main:app --reload --port 8000
 ```
+
+`py -m app.bootstrap_admin` reads the initial admin email/password from the ignored `.env` file, hashes its password with Argon2, and creates the owner account only when it does not already exist. It stores JWT session IDs as SHA-256 hashes in TiDB. After the first successful run, remove `BOOTSTRAP_ADMIN_PASSWORD` from `.env`.
 
 API documentation: `http://127.0.0.1:8000/api/docs`.
 
