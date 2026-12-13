@@ -32,6 +32,9 @@ import {
   type AdminModule,
 } from "@/lib/platform/data";
 import { sampleRecords, quotationTotal, money, type BusinessRecord } from "@/lib/platform/api";
+import { ServicesEditor } from "./services-editor";
+import { ProductsEditor } from "./products-editor";
+import { CompanySectionsEditor } from "./company-sections-editor";
 import { Brand } from "@/components/site/layout";
 const iconFor = (s: string) =>
   s === "dashboard"
@@ -121,7 +124,7 @@ export function AdminLayout({ module, children }: { module: AdminModule; childre
             return (
               <Link key={m} to={`/admin/${m}`} className={module === m ? "active" : ""}>
                 <Icon size={15} />
-                <span>{titleCase(m)}</span>
+                <span>{m === "services" ? "Services & Products" : titleCase(m)}</span>
               </Link>
             );
           })}
@@ -936,111 +939,6 @@ function DesignsWorkspace() {
     </>
   );
 }
-function CatalogueManager() {
-  const [published, setPublished] = useState<string[]>(services.map((s) => s.slug));
-  const [removed, setRemoved] = useState<string[]>([]);
-  const [edit, setEdit] = useState<string | null>(null);
-  return (
-    <>
-      <div className="image-grid">
-        {services
-          .filter((s) => !removed.includes(s.slug))
-          .map((s) => (
-            <article className="image-card" key={s.slug}>
-              <div className="image-wrap">
-                <img src={s.image} alt={s.name} />
-              </div>
-              <h3>{s.name}</h3>
-              <span className="status-badge">
-                {published.includes(s.slug) ? "Published in demo" : "Unpublished in demo"}
-              </span>
-              <div className="flex gap-2 mt-3">
-                <Button size="sm" variant="outline" onClick={() => setEdit(s.slug)}>
-                  Edit
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() =>
-                    setPublished(
-                      published.includes(s.slug)
-                        ? published.filter((x) => x !== s.slug)
-                        : [...published, s.slug],
-                    )
-                  }
-                >
-                  {published.includes(s.slug) ? "Unpublish" : "Publish"}
-                </Button>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  aria-label={`Delete ${s.name}`}
-                  onClick={() => {
-                    if (confirm(`Remove ${s.name} from this demonstration?`))
-                      setRemoved([...removed, s.slug]);
-                  }}
-                >
-                  <X />
-                </Button>
-              </div>
-            </article>
-          ))}
-      </div>
-      {edit && (
-        <div className="drawer-backdrop">
-          <form
-            className="drawer"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setEdit(null);
-            }}
-          >
-            <Button
-              variant="ghost"
-              className="float-right"
-              size="icon"
-              aria-label="Close service editor"
-              onClick={() => setEdit(null)}
-            >
-              <X />
-            </Button>
-            <h2>Edit service</h2>
-            <label className="field">
-              Name
-              <input defaultValue={services.find((s) => s.slug === edit)?.name} />
-            </label>
-            <label className="field">
-              Description
-              <textarea defaultValue={services.find((s) => s.slug === edit)?.description} />
-            </label>
-            <label className="field">
-              Category
-              <select>
-                {["Interiors", "Walls", "Flooring", "Finishes", "Greenery"].map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              Display order
-              <input type="number" min="1" defaultValue="1" />
-            </label>
-            <label className="field">
-              Upload image
-              <input type="file" accept="image/*" />
-            </label>
-            <p className="sample-note">
-              Editorial form preview. Changes are not stored or applied to the public catalogue.
-            </p>
-            <Button type="submit" className="mt-4">
-              Close preview
-            </Button>
-          </form>
-        </div>
-      )}
-    </>
-  );
-}
 function MediaManager() {
   const [items, setItems] = useState(
     services.slice(0, 6).map((s) => ({ name: s.name, url: s.image })),
@@ -1311,11 +1209,19 @@ export function AdminPage({ module }: { module: AdminModule }) {
       <div className="admin-heading">
         <div>
           <div className="eyebrow text-primary mb-3">Lakshmi Durga Interiors</div>
-          <h1>{module === "dashboard" ? "Your studio, at a glance." : titleCase(module)}</h1>
+          <h1>
+            {module === "dashboard"
+              ? "Your studio, at a glance."
+              : module === "services"
+                ? "Services & Products"
+                : titleCase(module)}
+          </h1>
           <p>
             {module === "dashboard"
               ? "A clear view of your conversations, projects and next steps."
-              : "Manage and explore this area with clearly labelled sample data."}
+              : module === "services"
+                ? "Manage the services and products displayed on the public website."
+                : "Manage and explore this area with clearly labelled sample data."}
           </p>
         </div>
         {module === "dashboard" && (
@@ -1336,15 +1242,23 @@ export function AdminPage({ module }: { module: AdminModule }) {
       ) : module === "designs" ? (
         <DesignsWorkspace />
       ) : module === "services" ? (
-        <CatalogueManager />
+        <div className="space-y-10">
+          <ServicesEditor />
+          <ProductsEditor />
+        </div>
       ) : module === "gallery" ? (
         <MediaManager />
       ) : module === "integrations" ? (
         <Integrations />
       ) : module === "employees" ? (
         <Employees />
-      ) : module === "settings" || module === "cms" ? (
-        <SettingsEditor cms={module === "cms"} />
+      ) : module === "cms" ? (
+        <div className="space-y-10">
+          <CompanySectionsEditor />
+          <SettingsEditor cms />
+        </div>
+      ) : module === "settings" ? (
+        <SettingsEditor />
       ) : module === "reports" ? (
         <Reports />
       ) : module === "testimonials" ? (

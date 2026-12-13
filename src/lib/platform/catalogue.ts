@@ -31,7 +31,7 @@ export const catalogue = [
     "wallpaper-rolls",
     "Wallpaper Rolls",
     "Wall finishes",
-    45,
+    "wallpaper-rolls",
     "Browse roll wallpapers, including imported designs, for accent walls and coordinated interiors.",
   ],
   [
@@ -106,7 +106,12 @@ export const productGroups = [
   ["Greenery & Exterior Finishes", ["Greenery"]],
 ] as const satisfies ReadonlyArray<readonly [string, readonly string[]]>;
 
-export type Product = (typeof catalogue)[number];
+type SeedProduct = (typeof catalogue)[number];
+export type Product = readonly [SeedProduct[0], string, SeedProduct[2], number | string, string];
 export const photoUrl = (product: Product) => "/images/products/" + product[3] + ".jpg";
 export const belongsTo = (product: Product, categories: readonly string[]) =>
   categories.includes(product[2]);
+
+export const galleryProducts = productGroups.flatMap(([, categories]) =>
+  catalogue.filter((product) => belongsTo(product, categories)),
+);

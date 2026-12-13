@@ -3,7 +3,13 @@ import { ArrowUpRight, CheckCircle2, LoaderCircle, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { mockApi } from "@/lib/platform/api";
 import { services } from "@/lib/platform/data";
-export function RequestForm({ kind }: { kind: "consultation" | "enquiry" | "feedback" }) {
+export function RequestForm({
+  kind,
+  requestedService = "",
+}: {
+  kind: "consultation" | "enquiry" | "feedback";
+  requestedService?: string;
+}) {
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState("");
   return state === "success" ? (
@@ -62,8 +68,11 @@ export function RequestForm({ kind }: { kind: "consultation" | "enquiry" | "feed
         </label>
         <label className="field">
           {kind === "feedback" ? "Associated project" : "Interested service"}
-          <select name="service">
+          <select key={requestedService} name="service" defaultValue={requestedService}>
             <option value="">Please select</option>
+            {requestedService && !services.some((service) => service.name === requestedService) && (
+              <option>{requestedService}</option>
+            )}
             {services.map((s) => (
               <option key={s.slug}>{s.name}</option>
             ))}
