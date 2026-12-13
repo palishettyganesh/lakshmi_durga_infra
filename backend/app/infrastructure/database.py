@@ -1,4 +1,5 @@
 from datetime import datetime
+from functools import lru_cache
 from uuid import uuid4
 from sqlalchemy import DateTime, ForeignKey, JSON, String, Text, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
@@ -43,6 +44,7 @@ class SystemSetting(IdTimestampMixin, Base):
 class AuditLog(IdTimestampMixin, Base):
     __tablename__ = "audit_logs"; actor_id: Mapped[str | None] = mapped_column(ForeignKey("users.id")); action: Mapped[str] = mapped_column(String(120)); entity_type: Mapped[str] = mapped_column(String(80)); entity_id: Mapped[str | None] = mapped_column(String(36)); details: Mapped[dict] = mapped_column(JSON, default=dict)
 
+@lru_cache
 def session_factory():
     url = get_settings().database_url
     return sessionmaker(bind=create_engine(url, pool_pre_ping=True)) if url else None

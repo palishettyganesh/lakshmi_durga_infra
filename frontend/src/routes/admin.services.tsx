@@ -3,7 +3,7 @@ import { AdminPage } from "@/components/admin/workspace";
 import { pageHead } from "@/lib/platform/metadata";
 export const Route = createFileRoute("/admin/services")({
   head: () =>
-    pageHead("Services Workspace", "Lakshmi Durga Interiors services frontend demonstration."),
+    pageHead("Products Workspace", "Manage the Lakshmi Durga Interiors product catalogue."),
   component: Page,
 });
 function Page() {

@@ -513,7 +513,13 @@ export function GalleryPage() {
     </PublicLayout>
   );
 }
-export function ContactPage({ consultation = false }: { consultation?: boolean }) {
+export function ContactPage({
+  consultation = false,
+  requestedService = "",
+}: {
+  consultation?: boolean;
+  requestedService?: string;
+}) {
   return (
     <PublicLayout>
       <PageHeader
@@ -563,7 +569,10 @@ export function ContactPage({ consultation = false }: { consultation?: boolean }
               View company profile address on Maps <ArrowUpRight size={14} />
             </a>
           </aside>
-          <RequestForm kind={consultation ? "consultation" : "enquiry"} />
+          <RequestForm
+            kind={consultation ? "consultation" : "enquiry"}
+            requestedService={requestedService}
+          />
         </div>
       </section>
     </PublicLayout>

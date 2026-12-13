@@ -41,7 +41,14 @@ export async function httpRequest<T>(path: string, options: RequestInit = {}): P
     ...options,
     headers: { "Content-Type": "application/json", ...options.headers },
   });
-  if (!response.ok) throw new Error(`Request could not be completed (${response.status}).`);
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    throw new Error(
+      typeof error?.detail === "string"
+        ? error.detail
+        : `Request could not be completed (${response.status}).`,
+    );
+  }
   return response.json() as Promise<T>;
 }
 export const mockApi = {
