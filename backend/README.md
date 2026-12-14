@@ -11,7 +11,7 @@ pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 ```
 
-Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, and a long random `JWT_SECRET` in `.env`. Add Cloudinary values when image uploads are enabled.
+Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, and a long random `JWT_SECRET` in `.env`. For a TiDB Cloud public endpoint, set `DB_SSL_CA` to the path of the CA certificate downloaded from the TiDB Cloud Connect dialog and leave `DB_SSL_VERIFY_IDENTITY=true`. Add Cloudinary values when image uploads are enabled.
 
 Apply database migrations only after confirming the TiDB database is reachable:
 

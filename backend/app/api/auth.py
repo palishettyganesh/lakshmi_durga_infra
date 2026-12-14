@@ -39,6 +39,15 @@ def login(request: LoginRequest, session: Session = Depends(db)):
     if not user or not user.is_active or not passwords.verify(request.password, user.password_hash): raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid email or password")
     token, jti, expires = make_token(user); session.add(AdminSession(user_id=user.id, token_hash=sha256(jti.encode()).hexdigest(), expires_at=expires)); session.commit()
     return {"access_token": token, "token_type": "bearer", "expires_at": expires.isoformat(), "user": {"id": user.id, "email": user.email, "name": user.display_name, "role": user.role}}
+@router.post("/logout", status_code=204)
+def logout(credentials: HTTPAuthorizationCredentials = Depends(security), session: Session = Depends(db)):
+    try: payload = jwt.decode(credentials.credentials, get_settings().jwt_secret, algorithms=["HS256"], issuer=get_settings().jwt_issuer)
+    except jwt.PyJWTError: raise HTTPException(401, "Invalid or expired session")
+    token_hash = sha256(payload["jti"].encode()).hexdigest()
+    active = session.scalar(select(AdminSession).where(AdminSession.token_hash == token_hash, AdminSession.revoked_at.is_(None)))
+    if active:
+        active.revoked_at = datetime.utcnow()
+        session.commit()
 @router.post("/change-password", status_code=204)
 def change_password(request: ChangePasswordRequest, user: User = Depends(current_user), session: Session = Depends(db)):
     if not passwords.verify(request.current_password, user.password_hash): raise HTTPException(400, "Current password is incorrect")

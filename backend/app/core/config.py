@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     db_name: str
     db_user: str
     db_password: str
+    db_ssl_ca: str | None = None
+    db_ssl_verify_identity: bool = True
     jwt_secret: str
     jwt_issuer: str = "lakshmi-durga-interiors"
     bootstrap_admin_email: str | None = None
@@ -26,6 +28,12 @@ class Settings(BaseSettings):
             f"mysql+pymysql://{quote_plus(self.db_user)}:{quote_plus(self.db_password)}"
             f"@{self.db_host}:{self.db_port}/{self.db_name}?charset=utf8mb4"
         )
+
+    @property
+    def database_connect_args(self) -> dict[str, object]:
+        if not self.db_ssl_ca:
+            return {}
+        return {"ssl": {"ca": self.db_ssl_ca, "check_hostname": self.db_ssl_verify_identity}}
 
 @lru_cache
 def get_settings() -> Settings:
