@@ -24,6 +24,14 @@ export function PublicLayout({ children }: { children: ReactNode }) {
         <Link to="/" aria-label="Lakshmi Durga Interiors home">
           <Brand />
         </Link>
+        {open && (
+          <button
+            type="button"
+            className="mobile-nav-backdrop"
+            aria-label="Close navigation"
+            onClick={() => setOpen(false)}
+          />
+        )}
         <nav className={`nav-links ${open ? "open" : ""}`} aria-label="Main navigation">
           {(
             [
@@ -48,6 +56,9 @@ export function PublicLayout({ children }: { children: ReactNode }) {
               {label}
             </Link>
           ))}
+          <Link className="mobile-nav-cta" to="/book-consultation" onClick={() => setOpen(false)}>
+            Book a consultation <ArrowUpRight size={16} />
+          </Link>
         </nav>
         <Button asChild variant="hero" className="nav-cta">
           <Link to="/book-consultation">

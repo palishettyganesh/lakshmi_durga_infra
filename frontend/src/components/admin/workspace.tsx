@@ -149,6 +149,14 @@ export function AdminLayout({ module, children }: { module: AdminModule; childre
   const [notifications, setNotifications] = useState(false);
   return (
     <div className={`admin-shell ${collapsed ? "admin-collapsed mobile-admin-open" : ""}`}>
+      {collapsed && (
+        <button
+          type="button"
+          className="admin-sidebar-backdrop"
+          aria-label="Close administration navigation"
+          onClick={() => setCollapsed(false)}
+        />
+      )}
       <aside className="admin-sidebar">
         <Link to="/">
           <Brand />

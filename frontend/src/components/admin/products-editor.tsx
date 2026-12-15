@@ -2,7 +2,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { apiConfig, httpRequest } from "@/lib/platform/api";
-import { catalogue, belongsTo, productGroups } from "@/lib/platform/catalogue";
+import { catalogue, belongsTo, photoUrl, productGroups } from "@/lib/platform/catalogue";
 import {
   catalogueEntries,
   catalogueQueryKey,
@@ -17,9 +17,12 @@ export function ProductsEditor() {
   const [entries, setEntries] = useState<CatalogueEntry[]>([]);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
+  const [unpublishedChanges, setUnpublishedChanges] = useState(false);
+  const [imageStatus, setImageStatus] = useState<Record<string, string>>({});
   const queryClient = useQueryClient();
 
   function update(slug: string, change: Partial<CatalogueEntry>) {
+    setUnpublishedChanges(true);
     setEntries((items) =>
       items.map((item) => (item.slug === slug ? { ...item, ...change } : item)),
     );
@@ -37,6 +40,60 @@ export function ProductsEditor() {
             : item,
       );
     });
+  }
+
+  async function publishImageChange(slug: string, image: string) {
+    const nextEntries = entries.map((item) => (item.slug === slug ? { ...item, image } : item));
+    setEntries(nextEntries);
+    const snapshot = await publishCatalogue({ revision, products: nextEntries }, token);
+    setRevision(snapshot.revision);
+    setEntries(catalogueEntries(snapshot));
+    await queryClient.cancelQueries({ queryKey: catalogueQueryKey });
+    queryClient.setQueryData(catalogueQueryKey, snapshot);
+    setUnpublishedChanges(false);
+  }
+
+  async function uploadImage(slug: string, file: File) {
+    if (!token) return;
+    if (
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+      file.size > 2 * 1024 * 1024
+    ) {
+      setNotice("Choose a JPEG, PNG, or WebP image under 2 MB.");
+      return;
+    }
+    setBusy(true);
+    setNotice("");
+    setImageStatus((statuses) => ({ ...statuses, [slug]: "Uploading image…" }));
+    try {
+      const data = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");
+        reader.onerror = () => reject(new Error("The selected image could not be read."));
+        reader.readAsDataURL(file);
+      });
+      const result = await httpRequest<{ path: string }>("/api/v1/products/editor/image", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token },
+        body: JSON.stringify({ data }),
+      });
+      await publishImageChange(slug, result.path);
+      setImageStatus((statuses) => ({
+        ...statuses,
+        [slug]: "New image uploaded and published to the website.",
+      }));
+      setNotice(
+        "Image uploaded and published. The website will refresh automatically within a few seconds.",
+      );
+    } catch (error) {
+      setImageStatus((statuses) => ({
+        ...statuses,
+        [slug]: error instanceof Error ? error.message : "Image upload failed.",
+      }));
+      setNotice(error instanceof Error ? error.message : "Image upload failed.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function login(event: FormEvent<HTMLFormElement>) {
@@ -61,6 +118,8 @@ export function ProductsEditor() {
       setEntries(catalogueEntries(snapshot));
       setRevision(snapshot.revision);
       setToken(result.access_token);
+      setUnpublishedChanges(false);
+      setImageStatus({});
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Sign-in failed.");
     } finally {
@@ -78,7 +137,11 @@ export function ProductsEditor() {
       setEntries(catalogueEntries(snapshot));
       await queryClient.cancelQueries({ queryKey: catalogueQueryKey });
       queryClient.setQueryData(catalogueQueryKey, snapshot);
-      setNotice("Published. Visitors will see the update automatically.");
+      setUnpublishedChanges(false);
+      setImageStatus({});
+      setNotice(
+        "Published. The website will refresh the product image automatically within a few seconds.",
+      );
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Publishing failed.");
     } finally {
@@ -110,7 +173,7 @@ export function ProductsEditor() {
         <form onSubmit={publish} className="space-y-5">
           <div className="flex flex-wrap gap-2">
             <Button type="submit" disabled={busy}>
-              Publish catalogue
+              Publish changes to live website
             </Button>
             <Button
               type="button"
@@ -122,6 +185,8 @@ export function ProductsEditor() {
                   const snapshot = await readCatalogue();
                   setEntries(catalogueEntries(snapshot));
                   setRevision(snapshot.revision);
+                  setUnpublishedChanges(false);
+                  setImageStatus({});
                   setNotice("Reloaded the published catalogue.");
                 } catch {
                   setNotice("Could not reload the catalogue. Try again.");
@@ -186,6 +251,66 @@ export function ProductsEditor() {
                         />{" "}
                         Visible on site
                       </label>
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium">Product image management</p>
+                        {entry.image && (
+                          <img
+                            src={entry.image}
+                            alt={entry.name}
+                            className="h-28 w-40 rounded object-cover"
+                          />
+                        )}
+                        <label className="field">
+                          {entry.image?.startsWith("https://res.cloudinary.com/")
+                            ? "Replace current custom image (publishes automatically)"
+                            : "Upload a new custom image (publishes automatically)"}
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            onChange={(event) => {
+                              const file = event.target.files?.[0];
+                              if (file) void uploadImage(entry.slug, file);
+                              event.currentTarget.value = "";
+                            }}
+                          />
+                        </label>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={async () => {
+                            const defaultProduct = catalogue.find(
+                              (product) => product[0] === entry.slug,
+                            );
+                            if (!defaultProduct) return;
+                            setBusy(true);
+                            try {
+                              await publishImageChange(entry.slug, photoUrl(defaultProduct));
+                              setImageStatus((statuses) => ({
+                                ...statuses,
+                                [entry.slug]:
+                                  "Custom image deleted and default image restored on the website.",
+                              }));
+                              setNotice("Default image restored and published.");
+                            } catch (error) {
+                              setNotice(
+                                error instanceof Error
+                                  ? error.message
+                                  : "Could not restore the default image.",
+                              );
+                            } finally {
+                              setBusy(false);
+                            }
+                          }}
+                        >
+                          Delete custom image and restore default
+                        </Button>
+                        <p className="text-xs text-muted-foreground" role="status">
+                          {imageStatus[entry.slug] ??
+                            (entry.image?.startsWith("https://res.cloudinary.com/")
+                              ? "Custom image is selected."
+                              : "Default website image is selected.")}
+                        </p>
+                      </div>
                       <div className="flex gap-2">
                         {[-1, 1].map((direction) => {
                           const neighbor = group[index + direction];
@@ -208,6 +333,11 @@ export function ProductsEditor() {
               );
             })}
           </fieldset>
+          {unpublishedChanges && (
+            <p className="text-sm font-medium text-primary" role="status">
+              You have unpublished changes. Click “Publish changes to live website” above.
+            </p>
+          )}
         </form>
       )}
     </section>

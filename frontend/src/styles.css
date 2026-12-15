@@ -3,34 +3,34 @@
 @source "../src";
 @custom-variant dark (&:is(.dark *));
 :root {
-  --radius: 0.375rem;
-  --background: oklch(0.97 0.007 85);
-  --foreground: oklch(0.267 0.006 106);
+  --radius: 0.875rem;
+  --background: oklch(0.99 0.001 90);
+  --foreground: oklch(0.16 0.004 285);
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.574 0.066 73);
+  --primary: oklch(0.16 0.004 285);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.925 0.015 77);
+  --secondary: oklch(0.94 0.002 285);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.94 0.006 85);
-  --muted-foreground: oklch(0.5 0.015 77);
-  --accent: oklch(0.9 0.025 77);
+  --muted: oklch(0.96 0.002 285);
+  --muted-foreground: oklch(0.49 0.01 285);
+  --accent: oklch(0.93 0.004 285);
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.55 0.18 27);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.88 0.009 85);
+  --border: oklch(0.88 0.004 285);
   --input: var(--border);
   --ring: var(--primary);
   --hero-foreground: oklch(1 0 0);
   --hero-overlay: oklch(0.17 0.01 80 / 0.48);
-  --bronze: oklch(0.651 0.067 73);
+  --bronze: oklch(0.4 0.01 285);
   --success: oklch(0.45 0.08 150);
   --success-soft: oklch(0.94 0.025 150);
-  --shadow-elegant: 0 16px 50px oklch(0.2 0.01 80 / 0.08);
-  --sidebar: oklch(0.267 0.006 106);
-  --sidebar-foreground: oklch(0.94 0.01 85);
+  --shadow-elegant: 0 14px 35px oklch(0.16 0.004 285 / 0.1);
+  --sidebar: oklch(0.99 0.001 90);
+  --sidebar-foreground: oklch(0.16 0.004 285);
   --chart-1: var(--primary);
   --chart-2: var(--success);
   --chart-3: var(--foreground);
@@ -38,8 +38,10 @@
   --chart-5: var(--bronze);
 }
 @theme inline {
-  --font-sans: "Manrope", sans-serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -85,7 +87,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 650;
     letter-spacing: 0;
   }
   button,
@@ -113,19 +115,19 @@
   }
 }
 .site-nav {
-  height: 96px;
+  height: 82px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 0 5%;
+  gap: 20px;
+  padding: 0 4%;
   background: var(--background);
   border-bottom: 1px solid var(--border);
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 10px;
   flex-shrink: 0;
 }
 .brand-mark {
@@ -146,38 +148,36 @@
   border: 1px solid var(--primary);
 }
 .brand-name {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
 }
 .brand-sub {
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: var(--primary);
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--muted-foreground);
   margin-top: 3px;
 }
 .nav-links {
   display: flex;
-  gap: 27px;
+  gap: 7px;
   align-items: center;
 }
 .nav-links a {
-  font-size: 12px;
-  color: var(--muted-foreground);
-  padding: 12px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+  padding: 9px 12px;
+  border-radius: 999px;
   position: relative;
 }
 .nav-links a.active {
-  color: var(--foreground);
+  background: var(--muted);
 }
 .nav-links a.active:after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  left: 0;
-  width: 16px;
-  height: 1px;
-  background: var(--primary);
+  content: none;
 }
+.mobile-nav-cta,
+.mobile-nav-backdrop { display: none; }
 .hero {
   height: 690px;
   min-height: 560px;
@@ -419,9 +419,9 @@
   margin: 0 0 10px;
 }
 .footer {
-  padding: 60px 8% 25px;
+  padding: 54px 7% 24px;
   background: var(--foreground);
-  color: var(--background);
+  color: var(--card);
 }
 .footer-grid {
   display: grid;
@@ -432,18 +432,18 @@
   font-size: 16px;
 }
 .footer h4 {
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--bronze);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--card);
   margin-bottom: 20px;
 }
 .footer a,
 .footer p {
   display: block;
-  font-size: 11px;
-  line-height: 2.5;
-  opacity: 0.7;
+  font-size: 13px;
+  line-height: 2.25;
+  opacity: 0.72;
 }
 .footer-bottom {
   border-top: 1px solid color-mix(in oklab, var(--background) 15%, transparent);
@@ -697,13 +697,14 @@
 .admin-shell {
   min-height: 100svh;
   display: grid;
-  grid-template-columns: 235px 1fr;
+  grid-template-columns: 250px 1fr;
   background: var(--background);
 }
 .admin-sidebar {
   background: var(--sidebar);
   color: var(--sidebar-foreground);
-  padding: 30px 18px;
+  padding: 28px 16px;
+  border-right: 1px solid var(--border);
   position: sticky;
   top: 0;
   height: 100svh;
@@ -723,19 +724,19 @@
 .admin-nav {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
 }
 .admin-nav a {
-  padding: 11px 12px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
-  border-radius: 4px;
-  opacity: 0.65;
+  font-size: 13px;
+  border-radius: 10px;
+  opacity: 0.8;
 }
 .admin-nav a.active {
-  background: var(--primary);
+  background: var(--foreground);
   color: var(--primary-foreground);
   opacity: 1;
 }
@@ -743,7 +744,8 @@
   opacity: 1;
 }
 .admin-topbar {
-  padding: 18px 36px;
+  min-height: 78px;
+  padding: 16px 36px;
   background: var(--card);
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -752,7 +754,7 @@
   gap: 20px;
 }
 .admin-content {
-  padding: 35px;
+  padding: 38px;
   min-width: 0;
 }
 .admin-heading {
@@ -763,7 +765,8 @@
   margin-bottom: 30px;
 }
 .admin-heading h1 {
-  font-size: 38px;
+  font-size: 36px;
+  letter-spacing: -0.045em;
   margin: 0 0 8px;
 }
 .admin-heading p {
@@ -779,7 +782,7 @@
   padding: 23px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: 16px;
 }
 .metric-card .value {
   font-size: 34px;
@@ -799,7 +802,7 @@
   border: 1px solid var(--border);
   background: var(--card);
   padding: 25px;
-  border-radius: 5px;
+  border-radius: 16px;
   min-width: 0;
 }
 .chart-panel h3 {
@@ -812,7 +815,7 @@
   overflow: auto;
   border: 1px solid var(--border);
   background: var(--card);
-  border-radius: 5px;
+  border-radius: 16px;
 }
 table {
   border-collapse: collapse;
@@ -1012,8 +1015,10 @@ td {
 }
 @media (max-width: 800px) {
   .site-nav {
-    height: 78px;
+    height: 70px;
     padding: 0 6%;
+    position: relative;
+    z-index: 60;
   }
   .brand-name {
     font-size: 13px;
@@ -1027,21 +1032,47 @@ td {
     display: inline-flex;
   }
   .nav-links {
-    display: none;
-    position: absolute;
-    top: 78px;
-    left: 0;
-    right: 0;
-    background: var(--background);
-    padding: 25px;
-    z-index: 40;
+    display: flex;
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(84vw, 360px);
+    background: var(--card);
+    padding: 96px 24px 24px;
+    z-index: 65;
     flex-direction: column;
-    align-items: start;
-    gap: 10px;
-    border-bottom: 1px solid var(--border);
+    align-items: stretch;
+    gap: 7px;
+    border-left: 1px solid var(--border);
+    box-shadow: var(--shadow-elegant);
+    transform: translateX(100%);
+    transition: transform 180ms ease;
+    visibility: hidden;
+    pointer-events: none;
   }
   .nav-links.open {
-    display: flex;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .nav-links a {
+    padding: 14px 12px;
+    font-size: 15px;
+  }
+  .mobile-nav-cta {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    background: var(--foreground);
+    color: var(--primary-foreground) !important;
+  }
+  .mobile-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 64;
+    border: 0;
+    background: oklch(0.16 0.004 285 / 0.32);
   }
   .hero {
     height: 650px;
@@ -1166,13 +1197,24 @@ td {
     grid-template-columns: 1fr;
   }
   .admin-sidebar {
-    display: none;
-  }
-  .admin-shell.mobile-admin-open .admin-sidebar {
     display: block;
     position: fixed;
-    width: 235px;
-    z-index: 55;
+    inset: 0 auto 0 0;
+    width: min(84vw, 280px);
+    z-index: 70;
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    box-shadow: var(--shadow-elegant);
+  }
+  .admin-shell.mobile-admin-open .admin-sidebar {
+    transform: translateX(0);
+  }
+  .admin-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    border: 0;
+    background: oklch(0.16 0.004 285 / 0.32);
   }
   .admin-topbar {
     padding: 15px 20px;
@@ -1307,26 +1349,14 @@ td {
 .before-after .original-photo {
   filter: none;
 }
-@font-face {
-  font-family: Cormorant;
-  src: url("/fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2");
-  font-weight: 300 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: Manrope;
-  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
 .product-catalogue {
   --catalogue-ink: #10191b;
   --catalogue-gold: #f3bf72;
   --catalogue-rule: #dccbb7;
-  --catalogue-heading: Cormorant, Georgia, serif;
+  --catalogue-heading: var(--font-display);
   background: linear-gradient(155deg, #f4e4d1, #f5f0e8 58%);
   color: var(--catalogue-ink);
-  font-family: Manrope, Arial, sans-serif;
+  font-family: var(--font-sans);
   padding: clamp(22px, 3vw, 44px) 0 28px;
 }
 .product-catalogue h1,
@@ -1830,7 +1860,7 @@ td {
 }
 .services-showcase-heading :is(h1, h2),
 .service-active-copy h3 {
-  font-family: Cormorant, Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.06;
 }
@@ -2344,7 +2374,7 @@ td {
   background: #c17b26;
 }
 .clients-gallery-heading h2 {
-  font-family: Cormorant, Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.15rem, 4.1vw, 3.82rem);
   font-weight: 650;
   line-height: 0.98;
@@ -2354,7 +2384,7 @@ td {
   align-items: center;
   gap: 10px;
   padding-block: 5px;
-  font-family: Cormorant, Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.12rem, 1.55vw, 1.45rem);
   font-weight: 600;
 }
@@ -2422,7 +2452,7 @@ td {
   margin-top: 10px;
   padding: 2px clamp(3px, 0.7vw, 12px) 4px;
   color: #23180f;
-  font-family: Cormorant, Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.14rem, 1.45vw, 1.38rem);
   line-height: 1.08;
 }
@@ -2592,7 +2622,7 @@ html:has(.clients-gallery-dialog[open]) {
   min-height: 58px;
   padding-inline: 20px;
   place-items: center;
-  font-family: Cormorant, Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1;
@@ -2637,7 +2667,7 @@ html:has(.clients-gallery-dialog[open]) {
 .company-story h2,
 .company-story h3,
 .company-person strong {
-  font-family: Cormorant, Georgia, serif;
+  font-family: var(--font-display);
   line-height: 0.98;
   font-weight: 600;
 }
@@ -2710,7 +2740,7 @@ html:has(.clients-gallery-dialog[open]) {
 .company-opening > p {
   border-inline-start: 1px solid #b98d55;
   padding-inline-start: 20px;
-  font-family: Georgia, serif;
+  font-family: var(--font-sans);
 }
 .company-journey {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -2742,7 +2772,7 @@ html:has(.clients-gallery-dialog[open]) {
   border-inline-start: 1px solid #d1b79a;
 }
 .company-milestones dt {
-  font-family: Cormorant, Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.21rem, 2vw, 2rem);
   color: #764615;
   font-weight: 700;
@@ -2801,7 +2831,7 @@ html:has(.clients-gallery-dialog[open]) {
   font-size: clamp(1.55rem, 1.9vw, 2.125rem);
 }
 .company-person em {
-  font-family: Georgia, serif;
+  font-family: var(--font-sans);
   font-size: clamp(0.95rem, 1.1vw, 1.2rem);
 }
 .company-proprietor-copy > p:not(.company-kicker, .company-person) {
@@ -2955,7 +2985,7 @@ html:has(.clients-gallery-dialog[open]) {
   font-size: clamp(1.8rem, 3vw, 3rem);
 }
 .company-enquiry header p {
-  font-family: Georgia, serif;
+  font-family: var(--font-sans);
   font-style: italic;
   font-size: 0.9rem;
 }
