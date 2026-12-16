@@ -20,6 +20,26 @@ export const company = {
   whatsapp: "9948597692",
   hours: "",
 };
+export const locationPage = {
+  title: "Our Location",
+  kicker: "Visit us",
+  introduction:
+    "Based in Vijayawada, Lakshmi Durga Interiors can help you explore ideas for your space. Contact us to discuss a consultation, materials and finishes, and arranging a visit. Please confirm the current address and visit availability before travelling.",
+  areaLabel: "Vijayawada, Andhra Pradesh",
+  stateLabel: "Andhra Pradesh",
+  addressNote:
+    "This address is from the supplied company profile. Please check it against the shared map location and confirm visit availability before travelling.",
+  directionsUrl: "https://maps.app.goo.gl/dUELzvMjpYaiK53p6",
+  mapEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3636.018494433048!2d80.61875297491419!3d16.51141588423374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a35f01d4df359cf%3A0xf6d228dd89a96238!2sLakshmi%20Durga%20ineriors%20and%20Deocrs!5e1!3m2!1sen!2sin!4v1797392851204!5m2!1sen!2sin" as
+      string | null,
+  mapFallbackTitle: "Map preview is not embedded yet",
+  mapFallbackDescription:
+    "Use Get Directions below to view the shared location in Google Maps. Please confirm visit availability before travelling.",
+  imageAlt: "Illustrative studio concept, not a verified photograph of the company location.",
+  imageCaption: "Studio concept illustration — not a verified location photograph.",
+  imageFallback: "A verified location photo will be added here.",
+};
 export const services = [
   ["Artificial Grass Walls", "Greenery", "A touch of green, beautifully placed.", "living"],
   ["Vertical Gardens", "Greenery", "Living-inspired textures for refreshing spaces.", "living"],

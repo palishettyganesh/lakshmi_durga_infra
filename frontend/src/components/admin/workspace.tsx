@@ -36,6 +36,7 @@ import { ServicesEditor } from "./services-editor";
 import { ProductsEditor } from "./products-editor";
 import { CompanySectionsEditor } from "./company-sections-editor";
 import { Brand } from "@/components/site/layout";
+import { SettingsManager } from "./settings-manager";
 import { getAdminSession, signInAdmin, signOutAdmin } from "@/lib/platform/admin-auth";
 const iconFor = (s: string) =>
   s === "dashboard"
@@ -149,14 +150,6 @@ export function AdminLayout({ module, children }: { module: AdminModule; childre
   const [notifications, setNotifications] = useState(false);
   return (
     <div className={`admin-shell ${collapsed ? "admin-collapsed mobile-admin-open" : ""}`}>
-      {collapsed && (
-        <button
-          type="button"
-          className="admin-sidebar-backdrop"
-          aria-label="Close administration navigation"
-          onClick={() => setCollapsed(false)}
-        />
-      )}
       <aside className="admin-sidebar">
         <Link to="/">
           <Brand />
@@ -1322,7 +1315,7 @@ export function AdminPage({ module }: { module: AdminModule }) {
           <SettingsEditor cms />
         </div>
       ) : module === "settings" ? (
-        <SettingsEditor />
+        <SettingsManager />
       ) : module === "reports" ? (
         <Reports />
       ) : module === "testimonials" ? (
