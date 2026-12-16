@@ -1,4 +1,8 @@
 from functools import lru_cache
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
@@ -34,6 +38,35 @@ class Settings(BaseSettings):
         if not self.db_ssl_ca:
             return {}
         return {"ssl": {"ca": self.db_ssl_ca, "check_hostname": self.db_ssl_verify_identity}}
+
+    @model_validator(mode="after")
+    def validate_production_security(self):
+        if self.environment.lower() not in {"production", "prod"}:
+            return self
+
+        problems = []
+        if len(self.jwt_secret) < 32:
+            problems.append("JWT_SECRET must contain at least 32 characters")
+        if not self.frontend_origins.strip():
+            problems.append("FRONTEND_ORIGINS must list the approved HTTPS frontend origins")
+        else:
+            origins = [origin.strip() for origin in self.frontend_origins.split(",") if origin.strip()]
+            if any(
+                urlsplit(origin).scheme != "https"
+                or not urlsplit(origin).netloc
+                or urlsplit(origin).path not in {"", "/"}
+                for origin in origins
+            ):
+                problems.append("FRONTEND_ORIGINS must contain only HTTPS origins without paths")
+        if not self.db_ssl_verify_identity or not self.db_ssl_ca:
+            problems.append("Production database connections require a CA and identity verification")
+        elif not Path(self.db_ssl_ca).is_file():
+            problems.append("DB_SSL_CA must point to an existing CA certificate file")
+
+        if problems:
+            raise ValueError("; ".join(problems))
+        return self
+
 
 @lru_cache
 def get_settings() -> Settings:

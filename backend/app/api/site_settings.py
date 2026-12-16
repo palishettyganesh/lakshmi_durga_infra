@@ -17,11 +17,20 @@ class FooterLink(BaseModel):
     href: str = Field(pattern=r"^/[a-z0-9/-]*$", max_length=180)
 
 
+class FooterSocials(BaseModel):
+    instagram: str = Field(default="", pattern=r"^(?:https://\S+)?$", max_length=500)
+    facebook: str = Field(default="", pattern=r"^(?:https://\S+)?$", max_length=500)
+    youtube: str = Field(default="", pattern=r"^(?:https://\S+)?$", max_length=500)
+    linkedin: str = Field(default="", pattern=r"^(?:https://\S+)?$", max_length=500)
+    other: str = Field(default="", pattern=r"^(?:https://\S+)?$", max_length=500)
+
+
 class FooterSettings(BaseModel):
     tagline: str = Field(min_length=1, max_length=240)
     copyright: str = Field(min_length=1, max_length=180)
     explore: list[FooterLink] = Field(min_length=1, max_length=10)
     journey: list[FooterLink] = Field(min_length=1, max_length=10)
+    socials: FooterSocials = Field(default_factory=FooterSocials)
 
 
 class FooterUpdate(BaseModel):
@@ -44,12 +53,29 @@ DEFAULT_FOOTER = {
         {"label": "Consultation", "href": "/book-consultation"},
         {"label": "My projects", "href": "/my-projects"},
     ],
+    "socials": {
+        "instagram": "https://www.instagram.com/interiorslakshmidurga?cnvx=ZGUzd2hrZXgzaGpm",
+        "facebook": "https://www.facebook.com/share/1CaERTLUwU/",
+        "youtube": "https://www.youtube.com/@lakshmidurgainteriors6795",
+        "linkedin": "",
+        "other": "",
+    },
 }
 
 
 def snapshot(session: Session):
     row = session.scalar(select(SystemSetting).where(SystemSetting.key == FOOTER_KEY))
-    return row.value if row else {"revision": 0, "footer": DEFAULT_FOOTER}
+    if not row:
+        return {"revision": 0, "footer": DEFAULT_FOOTER}
+    footer = row.value["footer"]
+    return {
+        **row.value,
+        "footer": {
+            **DEFAULT_FOOTER,
+            **footer,
+            "socials": {**DEFAULT_FOOTER["socials"], **footer.get("socials", {})},
+        },
+    }
 
 
 @router.get("/footer")

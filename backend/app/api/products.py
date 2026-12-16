@@ -6,6 +6,7 @@ import hashlib
 import json
 import time
 from urllib.error import HTTPError, URLError
+import logging
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
@@ -129,10 +130,7 @@ def upload_product_image(upload: ImageUpload):
             result = json.load(response)
         return {"path": result["secure_url"]}
     except HTTPError as exc:
-        try:
-            detail = json.load(exc).get("error", {}).get("message", "Cloudinary rejected the image upload")
-        except (ValueError, KeyError):
-            detail = "Cloudinary rejected the image upload"
-        raise HTTPException(502, detail) from exc
+        logging.getLogger(__name__).warning("Cloudinary image upload failed with status %s", exc.code)
+        raise HTTPException(502, "The media store could not save this image") from exc
     except (URLError, TimeoutError, KeyError, ValueError) as exc:
         raise HTTPException(502, "The media store could not save this image") from exc

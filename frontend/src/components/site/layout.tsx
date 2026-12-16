@@ -129,24 +129,29 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             </Link>
             <div className="footer-social">
               <h4>Follow us</h4>
-              <div className="footer-social-icons" aria-label="Social media profiles">
-                <span role="img" aria-label="Instagram profile link to be added">
-                  <Instagram size={17} aria-hidden="true" />
-                </span>
-                <span role="img" aria-label="Facebook profile link to be added">
-                  <Facebook size={17} aria-hidden="true" />
-                </span>
-                <span role="img" aria-label="YouTube channel link to be added">
-                  <Youtube size={18} aria-hidden="true" />
-                </span>
-                <span role="img" aria-label="LinkedIn profile link to be added">
-                  <Linkedin size={17} aria-hidden="true" />
-                </span>
-                <span role="img" aria-label="Other social profile link to be added">
-                  <Link2 size={17} aria-hidden="true" />
-                </span>
+              <div className="footer-social-icons">
+                {(
+                  [
+                    ["instagram", "Instagram", Instagram],
+                    ["facebook", "Facebook", Facebook],
+                    ["youtube", "YouTube", Youtube],
+                    ["linkedin", "LinkedIn", Linkedin],
+                    ["other", "Other social profile", Link2],
+                  ] as const
+                ).map(([key, label, Icon]) =>
+                  footer.socials[key] ? (
+                    <a
+                      key={key}
+                      href={footer.socials[key]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit our ${label} profile (opens in a new tab)`}
+                    >
+                      <Icon size={17} aria-hidden="true" />
+                    </a>
+                  ) : null,
+                )}
               </div>
-              <p className="footer-social-note">Profile links coming soon</p>
             </div>
           </div>
         </div>

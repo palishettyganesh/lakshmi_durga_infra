@@ -164,6 +164,37 @@ export function SettingsManager() {
             links={footer.journey}
             onChange={(journey) => setFooter({ ...footer, journey })}
           />
+          <fieldset className="space-y-3">
+            <legend className="text-sm font-medium">Social media links</legend>
+            {(
+              [
+                ["instagram", "Instagram"],
+                ["facebook", "Facebook"],
+                ["youtube", "YouTube"],
+                ["linkedin", "LinkedIn"],
+                ["other", "Other social profile"],
+              ] as const
+            ).map(([key, label]) => (
+              <label className="field" key={key}>
+                {label}
+                <input
+                  type="url"
+                  inputMode="url"
+                  placeholder="https://"
+                  value={footer.socials[key]}
+                  onChange={(event) =>
+                    setFooter({
+                      ...footer,
+                      socials: { ...footer.socials, [key]: event.target.value },
+                    })
+                  }
+                />
+              </label>
+            ))}
+            <p className="text-xs text-muted-foreground">
+              Leave a profile blank to hide its icon from the public footer.
+            </p>
+          </fieldset>
           <Button type="submit" disabled={busy}>
             Publish footer changes
           </Button>

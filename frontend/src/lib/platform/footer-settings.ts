@@ -10,6 +10,13 @@ export interface FooterSettings {
   copyright: string;
   explore: FooterLink[];
   journey: FooterLink[];
+  socials: {
+    instagram: string;
+    facebook: string;
+    youtube: string;
+    linkedin: string;
+    other: string;
+  };
 }
 export interface FooterSnapshot {
   revision: number;
@@ -32,11 +39,28 @@ export const defaultFooter: FooterSettings = {
     { label: "Consultation", href: "/book-consultation" },
     { label: "My projects", href: "/my-projects" },
   ],
+  socials: {
+    instagram: "https://www.instagram.com/interiorslakshmidurga?cnvx=ZGUzd2hrZXgzaGpm",
+    facebook: "https://www.facebook.com/share/1CaERTLUwU/",
+    youtube: "https://www.youtube.com/@lakshmidurgainteriors6795",
+    linkedin: "",
+    other: "",
+  },
 };
 export function useFooterSettings() {
   return useQuery({
     queryKey: footerSettingsKey,
-    queryFn: ({ signal }) => httpRequest<FooterSnapshot>(endpoint, { cache: "no-store", signal }),
+    queryFn: async ({ signal }) => {
+      const snapshot = await httpRequest<FooterSnapshot>(endpoint, { cache: "no-store", signal });
+      return {
+        ...snapshot,
+        footer: {
+          ...defaultFooter,
+          ...snapshot.footer,
+          socials: { ...defaultFooter.socials, ...snapshot.footer.socials },
+        },
+      };
+    },
     enabled: Boolean(apiConfig.baseUrl),
     refetchInterval: 3000,
   });

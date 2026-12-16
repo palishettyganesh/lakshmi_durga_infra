@@ -1,0 +1,53 @@
+# Task: Backend & Platform Security Hardening PRD (FastAPI / Python + Frontend/Deployment)
+
+Audit our existing codebase first before making changes. Implement and document practical, maintainable security and reliability improvements across our FastAPI/Python backend (and note any frontend or hosting/reverse-proxy responsibilities) covering the 8 areas below without breaking existing routes, shared data patterns, or branding.
+
+## 1. Scope & Stack Alignment
+- **Backend:** FastAPI / Python (with TiDB/MySQL and optional Cloudinary configuration). Keep secrets/credentials strictly in environment variables—never hardcode secrets or commit `.env` files.
+- **Frontend:** React, TypeScript, TanStack Start/Router, Tailwind CSS. Do not store sensitive auth tokens in insecure places if avoidable, and never put database or API secrets in frontend code.
+- **Current Prototype Reality:** Clearly distinguish what is actually wired/enforced in code versus what remains placeholder/prototype behavior—do not claim endpoints or workflows are production-ready unless verified and tested.
+
+## 2. Requirements by Area
+
+### 1. Password Hashing
+- Hash all user/admin passwords using a strong, modern slow-hash algorithm (`argon2` via `pwdlib` or `passlib[argon2]`, or `bcrypt` with proper salt/cost configuration)—never plain text, MD5, or SHA-1.
+- Enforce verification timing safety and clear password policy rules where account creation or password changes exist.
+
+### 2. Authentication & Session/Token Security
+- Inspect existing login, logout, and password endpoints.
+- Ensure proper credential verification, short-lived tokens/sessions with clear expiration/revocation handling, and protected route/dependency guards on admin/private endpoints (returning `401` when unauthenticated and `403` when unauthorized).
+- Avoid leaking whether an email/user exists on failed login attempts where appropriate.
+
+### 3. Input Validation
+- Validate and sanitize all incoming request bodies, query parameters, path parameters, and uploads using strict **Pydantic** schemas (types, length/range bounds, allowed enums/formats, and URL/file checks for image uploads such as Cloudinary/media inputs).
+- Reject unexpected or malformed payloads cleanly with `422` / `400` responses rather than letting invalid data reach SQL/ORM queries or external services.
+
+### 4. Security Headers ("Helmet" Equivalent for FastAPI & Hosting)
+- Since *Helmet* is Node/Express middleware, implement equivalent HTTP security headers in FastAPI via middleware (and/or document reverse-proxy/hosting config):
+  - `X-Content-Type-Options: nosniff`
+  - `X-Frame-Options: DENY` or `SAMEORIGIN` (plus `frame-ancestors` in CSP if applicable)
+  - `Referrer-Policy`
+  - `Permissions-Policy`
+  - A sensible `Content-Security-Policy` (carefully tuned so legitimate styles, scripts, map embeds, and media/Cloudinary assets still load)
+  - `Strict-Transport-Security` (HSTS) only over HTTPS.
+
+### 5. HTTPS & Transport Security
+- Enforce HTTPS in deployed environments via TLS termination at the hosting/reverse-proxy layer (e.g., Nginx, Caddy, Render, Vercel, AWS load balancer/proxy) and configure cookie flags (`HttpOnly`, `Secure` in HTTPS/prod, `SameSite`) appropriately.
+- Respect proxy headers (`X-Forwarded-Proto` / trusted proxy settings) cleanly if behind a reverse proxy.
+
+### 6. Structured Logging & Redaction
+- Replace ad-hoc `print` statements where appropriate with structured application logging (request method, path, status code, latency, correlation/request ID, and authentication/error events).
+- **Never log** passwords, tokens, session cookies, API keys, database connection strings, or unnecessary PII/sensitive fields.
+
+### 7. Centralized Error Handling
+- Add consistent FastAPI exception handlers (`RequestValidationError`, `HTTPException`, database/operational errors, and unhandled `500` exceptions).
+- Return clean, predictable JSON error responses to clients while logging full stack traces/diagnostics server-side—never expose raw SQL errors, internal paths, or stack traces in API responses.
+
+### 8. Dependency Security
+- Audit Python dependencies (`requirements.txt` / `pyproject.toml` / lockfile) and frontend dependencies (`frontend/package.json` / `package-lock.json`) for known vulnerabilities and unpinned/floating version ranges.
+- Provide a clear checklist/commands to scan and update vulnerable packages (e.g., `pip-audit` / `safety` and `npm audit`) without breaking compatibility.
+
+## 3. Deliverables & Guardrails
+- Inspect existing backend routers, auth modules, config/settings, and error handlers first.
+- Keep public and admin boundaries clear, preserve existing route structure, and do not alter brand naming (`LAKSHMI DURGA / INFRASTRUCTURE` vs. `Lakshmi Durga Interiors`).
+- Summarize every file changed, what was actually implemented vs. left as configuration/deployment guidance, and any remaining gaps or manual steps needed before production.

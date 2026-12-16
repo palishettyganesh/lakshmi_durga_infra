@@ -467,6 +467,17 @@
   display: inline-flex;
   align-items: center;
 }
+.footer-social-icons a {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.8;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+.footer-social-icons a:hover,
+.footer-social-icons a:focus-visible {
+  color: var(--bronze);
+  opacity: 1;
+}
 .footer-social-note {
   margin: 4px 0 0;
   font-size: 10px !important;
