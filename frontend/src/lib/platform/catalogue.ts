@@ -108,7 +108,12 @@ export const productGroups = [
 
 type SeedProduct = (typeof catalogue)[number];
 export type Product = readonly [SeedProduct[0], string, SeedProduct[2], number | string, string];
-export const photoUrl = (product: Product) => "/images/products/" + product[3] + ".jpg";
+export const photoUrl = (product: Product) => {
+  const image = String(product[3]);
+  return image.startsWith("/") || image.startsWith("https://")
+    ? image
+    : "/images/products/" + image + ".jpg";
+};
 export const belongsTo = (product: Product, categories: readonly string[]) =>
   categories.includes(product[2]);
 

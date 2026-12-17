@@ -49,6 +49,7 @@ export async function httpRequest<T>(path: string, options: RequestInit = {}): P
         : `Request could not be completed (${response.status}).`,
     );
   }
+  if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
 export const mockApi = {

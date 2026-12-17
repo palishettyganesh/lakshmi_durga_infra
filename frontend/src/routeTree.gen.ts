@@ -16,6 +16,7 @@ import { Route as BookConsultationRouteImport } from './routes/book-consultation
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DesignStudioRouteImport } from './routes/design-studio'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as LocationRouteImport } from './routes/location'
 import { Route as MyProjectsRouteImport } from './routes/my-projects'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ProjectsRouteImport } from './routes/projects'
@@ -78,6 +79,11 @@ const DesignStudioRoute = DesignStudioRouteImport.update({
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationRoute = LocationRouteImport.update({
+  id: '/location',
+  path: '/location',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyProjectsRoute = MyProjectsRouteImport.update({
@@ -229,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/design-studio': typeof DesignStudioRoute
   '/gallery': typeof GalleryRoute
+  '/location': typeof LocationRoute
   '/my-projects': typeof MyProjectsRoute
   '/process': typeof ProcessRoute
   '/projects': typeof ProjectsRouteWithChildren
@@ -265,6 +272,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/design-studio': typeof DesignStudioRoute
   '/gallery': typeof GalleryRoute
+  '/location': typeof LocationRoute
   '/my-projects': typeof MyProjectsRoute
   '/process': typeof ProcessRoute
   '/projects': typeof ProjectsRouteWithChildren
@@ -303,6 +311,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/design-studio': typeof DesignStudioRoute
   '/gallery': typeof GalleryRoute
+  '/location': typeof LocationRoute
   '/my-projects': typeof MyProjectsRoute
   '/process': typeof ProcessRoute
   '/projects': typeof ProjectsRouteWithChildren
@@ -342,6 +351,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design-studio'
     | '/gallery'
+    | '/location'
     | '/my-projects'
     | '/process'
     | '/projects'
@@ -378,6 +388,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design-studio'
     | '/gallery'
+    | '/location'
     | '/my-projects'
     | '/process'
     | '/projects'
@@ -415,6 +426,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design-studio'
     | '/gallery'
+    | '/location'
     | '/my-projects'
     | '/process'
     | '/projects'
@@ -453,6 +465,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DesignStudioRoute: typeof DesignStudioRoute
   GalleryRoute: typeof GalleryRoute
+  LocationRoute: typeof LocationRoute
   MyProjectsRoute: typeof MyProjectsRoute
   ProcessRoute: typeof ProcessRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
@@ -511,6 +524,13 @@ declare module '@tanstack/react-router' {
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/location': {
+      id: '/location'
+      path: '/location'
+      fullPath: '/location'
+      preLoaderRoute: typeof LocationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-projects': {
@@ -790,6 +810,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DesignStudioRoute: DesignStudioRoute,
   GalleryRoute: GalleryRoute,
+  LocationRoute: LocationRoute,
   MyProjectsRoute: MyProjectsRoute,
   ProcessRoute: ProcessRoute,
   ProjectsRoute: ProjectsRouteWithChildren,

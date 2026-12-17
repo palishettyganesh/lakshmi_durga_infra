@@ -1,29 +1,20 @@
-# Welcome to your Lovable project
+# Lakshmi Durga Interiors
 
-This project was built with [Lovable](https://lovable.dev).
+## Project structure
 
-## Build with Lovable
+- `frontend/` — TanStack Start / React website and administration interface.
+- `backend/` — FastAPI service, TiDB configuration, migrations, and tests.
+- `docs/` — architecture and database documentation.
+- `document/` — supplied requirements documents.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Run the frontend
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```powershell
+cd frontend
+npm install
 npm run dev
 ```
 
-## Built with
+## Run the backend
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Follow the instructions in [backend/README.md](backend/README.md). Database and Cloudinary credentials belong only in `backend/.env`, which is ignored by Git.

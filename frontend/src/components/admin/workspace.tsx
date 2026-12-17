@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Bell,
@@ -36,6 +36,8 @@ import { ServicesEditor } from "./services-editor";
 import { ProductsEditor } from "./products-editor";
 import { CompanySectionsEditor } from "./company-sections-editor";
 import { Brand } from "@/components/site/layout";
+import { SettingsManager } from "./settings-manager";
+import { getAdminSession, signInAdmin, signOutAdmin } from "@/lib/platform/admin-auth";
 const iconFor = (s: string) =>
   s === "dashboard"
     ? LayoutDashboard
@@ -57,6 +59,11 @@ const iconFor = (s: string) =>
 export function AdminLogin() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (getAdminSession()) navigate({ to: "/admin/dashboard", replace: true });
+  }, [navigate]);
   return (
     <div className="login-page">
       <div className="login-image">
@@ -77,26 +84,56 @@ export function AdminLogin() {
           <div className="eyebrow text-primary mt-12">Studio administration</div>
           <h1>Welcome to your workspace.</h1>
           <p className="text-muted-foreground text-xs leading-6">
-            Explore the business-management demonstration. Real sign-in will be supplied by the
-            company’s future service.
+            Sign in with the administrator email and password configured for the studio.
           </p>
           <form
             onSubmit={async (e) => {
               e.preventDefault();
+              const form = new FormData(e.currentTarget);
+              setError(null);
               setLoading(true);
-              await new Promise((r) => setTimeout(r, 400));
-              navigate({ to: "/admin/dashboard" });
+              try {
+                await signInAdmin(
+                  String(form.get("email") ?? ""),
+                  String(form.get("password") ?? ""),
+                );
+                navigate({ to: "/admin/dashboard" });
+              } catch (reason) {
+                setError(
+                  reason instanceof Error ? reason.message : "Unable to sign in. Please try again.",
+                );
+              } finally {
+                setLoading(false);
+              }
             }}
           >
             <label className="field">
-              Demo display name
-              <input required name="name" placeholder="Your name" />
+              Email address
+              <input
+                required
+                name="email"
+                type="email"
+                autoComplete="username"
+                placeholder="admin@company.com"
+              />
             </label>
-            <div className="demo-banner my-5">
-              No password required. This is not a secure account.
-            </div>
+            <label className="field mt-4">
+              Password
+              <input
+                required
+                name="password"
+                type="password"
+                minLength={8}
+                autoComplete="current-password"
+              />
+            </label>
+            {error && (
+              <p className="text-sm text-destructive mt-4" role="alert">
+                {error}
+              </p>
+            )}
             <Button type="submit" variant="hero" className="w-full" disabled={loading}>
-              {loading ? "Opening workspace…" : "Enter demonstration workspace"}
+              {loading ? "Signing in…" : "Sign in to workspace"}
               <ArrowUpRight />
             </Button>
           </form>
@@ -128,10 +165,17 @@ export function AdminLayout({ module, children }: { module: AdminModule; childre
               </Link>
             );
           })}
-          <Link to="/admin/login">
+          <button
+            type="button"
+            className="w-full flex items-center gap-3 px-3 py-2 text-left"
+            onClick={async () => {
+              await signOutAdmin();
+              window.location.assign("/admin/login");
+            }}
+          >
             <LogOut size={15} />
-            <span>Leave demo</span>
-          </Link>
+            <span>Sign out</span>
+          </button>
         </nav>
       </aside>
       <div className="min-w-0">
@@ -1204,6 +1248,19 @@ function Reports() {
   );
 }
 export function AdminPage({ module }: { module: AdminModule }) {
+  const navigate = useNavigate();
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    if (!getAdminSession()) {
+      navigate({ to: "/admin/login", replace: true });
+      return;
+    }
+    setAllowed(true);
+  }, [navigate]);
+
+  if (!allowed) return null;
+
   return (
     <AdminLayout module={module}>
       <div className="admin-heading">
@@ -1258,7 +1315,7 @@ export function AdminPage({ module }: { module: AdminModule }) {
           <SettingsEditor cms />
         </div>
       ) : module === "settings" ? (
-        <SettingsEditor />
+        <SettingsManager />
       ) : module === "reports" ? (
         <Reports />
       ) : module === "testimonials" ? (

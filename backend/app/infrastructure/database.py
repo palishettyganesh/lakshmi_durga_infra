@@ -46,5 +46,5 @@ class AuditLog(IdTimestampMixin, Base):
 
 @lru_cache
 def session_factory():
-    url = get_settings().database_url
-    return sessionmaker(bind=create_engine(url, pool_pre_ping=True)) if url else None
+    settings = get_settings()
+    return sessionmaker(bind=create_engine(settings.database_url, pool_pre_ping=True, connect_args=settings.database_connect_args))

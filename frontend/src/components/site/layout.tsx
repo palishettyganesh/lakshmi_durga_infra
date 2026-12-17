@@ -1,16 +1,28 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { ArrowUpRight, Menu, X, MessageCircle, MapPin } from "lucide-react";
+import {
+  ArrowUpRight,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Link2,
+  MapPin,
+  Menu,
+  MessageCircle,
+  X,
+  Youtube,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { company } from "@/lib/platform/data";
 import logo from "@/assets/company-logo.asset.json";
+import { defaultFooter, useFooterSettings } from "@/lib/platform/footer-settings";
 export function Brand() {
   return (
     <div className="brand">
       <img className="company-logo" src={logo.url} alt="Lakshmi Durga company logo" />
       <div>
         <div className="brand-name">LAKSHMI DURGA</div>
-        <div className="brand-sub">INTERIORS</div>
+        <div className="brand-sub">INFRASTRUCTURE</div>
       </div>
     </div>
   );
@@ -18,13 +30,29 @@ export function Brand() {
 export function PublicLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { data } = useFooterSettings();
+  const footer = data?.footer ?? defaultFooter;
   return (
     <>
       <header className="site-nav">
         <Link to="/" aria-label="Lakshmi Durga Interiors home">
           <Brand />
         </Link>
+        {open && (
+          <button
+            type="button"
+            className="mobile-nav-backdrop"
+            aria-label="Close navigation"
+            onClick={() => setOpen(false)}
+          />
+        )}
         <nav className={`nav-links ${open ? "open" : ""}`} aria-label="Main navigation">
+          <div className="mobile-nav-header">
+            <Brand />
+            <button type="button" aria-label="Close navigation" onClick={() => setOpen(false)}>
+              <X size={20} />
+            </button>
+          </div>
           {(
             [
               ["/", "Home"],
@@ -33,6 +61,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
               ["/projects", "Our Work"],
               ["/products", "Products"],
               ["/contact", "Contact"],
+              ["/location", "Location"],
             ] as const
           ).map(([to, label]) => (
             <Link
@@ -69,26 +98,23 @@ export function PublicLayout({ children }: { children: ReactNode }) {
         <div className="footer-grid">
           <div>
             <Brand />
-            <p className="mt-5">
-              Thoughtful interiors. Distinctive spaces.
-              <br />
-              Designed around the way you live.
-            </p>
+            <p className="mt-5">{footer.tagline}</p>
           </div>
           <div>
             <h4>Explore</h4>
-            <Link to="/about">Our studio</Link>
-            <Link to="/services">Services</Link>
-            <Link to="/projects">Our work</Link>
-            <Link to="/gallery">Gallery</Link>
+            {footer.explore.map((item) => (
+              <Link key={item.href} to={item.href}>
+                {item.label}
+              </Link>
+            ))}
           </div>
           <div>
             <h4>Your journey</h4>
-            <Link to="/process">Design process</Link>
-            <Link to="/products">Products</Link>
-            <Link to="/book-consultation">Consultation</Link>
-            <Link to="/my-projects">My projects</Link>
-            <Link to="/testimonials">Customer feedback</Link>
+            {footer.journey.map((item) => (
+              <Link key={item.href} to={item.href}>
+                {item.label}
+              </Link>
+            ))}
           </div>
           <div>
             <h4>Let’s connect</h4>
@@ -101,10 +127,38 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             <Link to="/contact">
               Contact details <ArrowUpRight size={12} className="inline" />
             </Link>
+            <div className="footer-social">
+              <h4>Follow us</h4>
+              <div className="footer-social-icons">
+                {(
+                  [
+                    ["instagram", "Instagram", Instagram],
+                    ["facebook", "Facebook", Facebook],
+                    ["youtube", "YouTube", Youtube],
+                    ["linkedin", "LinkedIn", Linkedin],
+                    ["other", "Other social profile", Link2],
+                  ] as const
+                ).map(([key, label, Icon]) =>
+                  footer.socials[key] ? (
+                    <a
+                      key={key}
+                      href={footer.socials[key]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit our ${label} profile (opens in a new tab)`}
+                    >
+                      <Icon size={17} aria-hidden="true" />
+                    </a>
+                  ) : null,
+                )}
+              </div>
+            </div>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Lakshmi Durga Interiors. All rights reserved.</span>
+          <span>
+            © {new Date().getFullYear()} {footer.copyright}
+          </span>
           <Link to="/admin/login">Studio administration ↗</Link>
         </div>
       </footer>

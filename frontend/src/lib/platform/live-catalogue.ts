@@ -1,12 +1,20 @@
 ﻿import { useQuery } from "@tanstack/react-query";
 import { apiConfig, httpRequest } from "./api";
-import { catalogue, galleryProducts, productGroups, belongsTo, type Product } from "./catalogue";
+import {
+  catalogue,
+  galleryProducts,
+  productGroups,
+  belongsTo,
+  photoUrl,
+  type Product,
+} from "./catalogue";
 
 export interface CatalogueEntry {
   slug: string;
   name: string;
   description: string;
   visible: boolean;
+  image?: string | null;
 }
 export interface CatalogueSnapshot {
   revision: number;
@@ -26,10 +34,13 @@ export const publishCatalogue = (snapshot: CatalogueSnapshot, token: string) =>
 
 export function catalogueEntries(snapshot?: CatalogueSnapshot) {
   const entries = new Map(snapshot?.products.map((entry) => [entry.slug, entry]));
-  const initial = galleryProducts.map(
-    ([slug, name, , , description]) =>
-      entries.get(slug) ?? { slug, name, description, visible: true },
-  );
+  const initial = galleryProducts.map((product) => {
+    const [slug, name, , , description] = product;
+    const saved = entries.get(slug);
+    return saved
+      ? { ...saved, image: "image" in saved ? saved.image : photoUrl(product) }
+      : { slug, name, description, visible: true, image: photoUrl(product) };
+  });
   const order = new Map(snapshot?.products.map((entry, index) => [entry.slug, index]));
   return productGroups.flatMap(([, categories]) =>
     initial
@@ -55,7 +66,7 @@ export function useLiveCatalogue() {
     : catalogueEntries(data).flatMap((entry): Product[] => {
         const base = catalogue.find((product) => product[0] === entry.slug);
         return base && entry.visible
-          ? [[base[0], entry.name, base[2], base[3], entry.description]]
+          ? [[base[0], entry.name, base[2], entry.image ?? base[3], entry.description]]
           : [];
       });
   return { products, waiting, unavailable: waiting && isError };
