@@ -505,6 +505,76 @@
   border-radius: 50%;
   box-shadow: var(--shadow-elegant);
 }
+.pwa-install-banner {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(620px, calc(100% - 28px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 28px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 14px 18px;
+  border: 1px solid color-mix(in oklab, var(--bronze) 45%, var(--border));
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-elegant);
+}
+.pwa-install-banner > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pwa-install-banner strong {
+  font-size: 13px;
+}
+.pwa-install-banner span {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.pwa-install-action,
+.pwa-install-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.pwa-install-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pwa-install-close {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--muted-foreground);
+}
+@media (max-width: 600px) {
+  .pwa-install-banner {
+    bottom: 10px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pwa-install-banner span {
+    display: none;
+  }
+  .pwa-install-close {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+  }
+  .pwa-install-action {
+    margin-right: 24px;
+  }
+}
 .page-header {
   padding: 60px 8% 45px;
   border-bottom: 1px solid var(--border);
