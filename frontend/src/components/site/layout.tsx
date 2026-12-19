@@ -15,11 +15,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { company } from "@/lib/platform/data";
 import logo from "@/assets/company-logo.asset.json";
+import { ManagedImage } from "./managed-image";
 import { defaultFooter, useFooterSettings } from "@/lib/platform/footer-settings";
 export function Brand() {
   return (
     <div className="brand">
-      <img className="company-logo" src={logo.url} alt="Lakshmi Durga company logo" />
+      <ManagedImage className="company-logo" source={logo.url} alt="Lakshmi Durga company logo" />
       <div>
         <div className="brand-name">LAKSHMI DURGA</div>
         <div className="brand-sub">INFRASTRUCTURE</div>

@@ -22,6 +22,7 @@ import {
 } from "react";
 import { useCompanySections, type CompanySectionsData } from "@/lib/platform/company-sections";
 import { useLiveServices } from "@/lib/platform/live-services";
+import { ManagedImage } from "./managed-image";
 
 function RevealWords({ text }: { text: string }) {
   return text.split(/\s+/).map((word, index) => (
@@ -199,8 +200,8 @@ export function CompanySections({ preview }: { preview?: CompanySectionsData }) 
             </div>
             <div className="company-journey">
               <figure>
-                <img
-                  src={about.image}
+                <ManagedImage
+                  source={about.image}
                   alt="Architectural materials showroom concept"
                   loading="lazy"
                   decoding="async"
@@ -233,8 +234,8 @@ export function CompanySections({ preview }: { preview?: CompanySectionsData }) 
           <section className="company-wrap company-proprietor" aria-labelledby={id + "-proprietor"}>
             {proprietor.portrait && (
               <div className="company-portrait">
-                <img
-                  src={proprietor.portrait}
+                <ManagedImage
+                  source={proprietor.portrait}
                   alt={proprietor.name}
                   loading="lazy"
                   decoding="async"
@@ -272,8 +273,8 @@ export function CompanySections({ preview }: { preview?: CompanySectionsData }) 
               <p className="company-reveal-copy" data-company-reveal="">
                 Find answers about our services, materials and project execution.
               </p>
-              <img
-                src="/images/company/materials.jpg"
+              <ManagedImage
+                source="/images/company/materials.jpg"
                 alt="Travertine and timber samples with botanical shadows"
                 loading="lazy"
                 decoding="async"
@@ -355,8 +356,8 @@ export function CompanySections({ preview }: { preview?: CompanySectionsData }) 
               </a>
             )}
             <figure>
-              <img
-                src={contact.image}
+              <ManagedImage
+                source={contact.image}
                 alt="Studio reception concept"
                 loading="lazy"
                 decoding="async"

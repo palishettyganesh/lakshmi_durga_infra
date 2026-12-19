@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { apiConfig, httpRequest } from "@/lib/platform/api";
 import { catalogue, belongsTo, photoUrl, productGroups } from "@/lib/platform/catalogue";
+import { ManagedImage } from "@/components/site/managed-image";
 import {
   catalogueEntries,
   catalogueQueryKey,
@@ -254,8 +255,8 @@ export function ProductsEditor() {
                       <div className="space-y-2">
                         <p className="text-sm font-medium">Product image management</p>
                         {entry.image && (
-                          <img
-                            src={entry.image}
+                          <ManagedImage
+                            source={entry.image}
                             alt={entry.name}
                             className="h-28 w-40 rounded object-cover"
                           />

@@ -471,7 +471,9 @@
   display: inline-flex;
   align-items: center;
   opacity: 0.8;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 .footer-social-icons a:hover,
 .footer-social-icons a:focus-visible {
@@ -848,6 +850,47 @@
 }
 .admin-nav a:hover {
   opacity: 1;
+}
+.media-library-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 220px;
+  gap: 16px 24px;
+  align-items: end;
+  margin-bottom: 28px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.media-library-controls h2 {
+  font-size: 28px;
+  margin: 0 0 4px;
+}
+.media-library-controls > div:first-child p {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.media-section-select {
+  margin: 0;
+}
+.media-section-switcher {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.media-section-switcher button {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+@media (max-width: 700px) {
+  .media-library-controls {
+    grid-template-columns: 1fr;
+  }
+  .media-section-select {
+    max-width: none;
+  }
 }
 .admin-topbar {
   padding: 18px 36px;
@@ -1517,7 +1560,7 @@ td {
     scale 0.2s ease;
 }
 .catalogue-category-icon {
-  --category-art: url("/images/product-category-icons.png");
+  --category-art: none;
   position: relative;
   flex: 0 0 42px;
   height: 42px;

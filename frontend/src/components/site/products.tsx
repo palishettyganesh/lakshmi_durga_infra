@@ -13,6 +13,7 @@ import { company } from "@/lib/platform/data";
 import { useLiveCatalogue } from "@/lib/platform/live-catalogue";
 import { PublicLayout } from "./layout";
 import { ServicesShowcase } from "./services-showcase";
+import { ManagedImage, useManagedImageUrl } from "./managed-image";
 
 const categoryIconPositions = ["7%", "35%", "63%", "92%"];
 
@@ -60,6 +61,7 @@ function Gallery({ embedded, products }: { embedded: boolean; products: Product[
   const suppressClick = useRef(false);
   const count = products.length;
   const current = products[active] ?? products[0]!;
+  const categoryArt = useManagedImageUrl("/images/product-category-icons.png");
   const latestProducts = useRef(products);
   useEffect(() => {
     latestProducts.current = products;
@@ -107,7 +109,7 @@ function Gallery({ embedded, products }: { embedded: boolean; products: Product[
   }, [count]);
 
   return (
-    <div className="product-catalogue">
+    <div className="product-catalogue" style={{ "--category-art": `url("${categoryArt}")` } as CSSProperties}>
       <section id="products" aria-labelledby="catalogue-title">
         <div className="catalogue-intro">
           <Title id="catalogue-title">Materials that shape spaces.</Title>
@@ -230,7 +232,7 @@ function Gallery({ embedded, products }: { embedded: boolean; products: Product[
                     setActive(index);
                   }}
                 >
-                  <img src={photoUrl(product)} alt="" draggable={false} />
+                  <ManagedImage source={photoUrl(product)} alt="" draggable={false} />
                 </Link>
               );
             })}
@@ -395,7 +397,7 @@ export function ProductPage({ product: initial }: { product: Product }) {
             <Link to="/">Home</Link> / <Link to="/products">Products</Link> / {category}
           </nav>
           <div className="catalogue-detail-grid">
-            <img className="catalogue-detail-image" src={photoUrl(product)} alt={name} />
+            <ManagedImage className="catalogue-detail-image" source={photoUrl(product)} alt={name} />
             <div>
               <p className="catalogue-tag">{category}</p>
               <h1>{name}</h1>
@@ -420,7 +422,7 @@ export function ProductPage({ product: initial }: { product: Product }) {
             <div className="catalogue-related">
               {ordered.slice(0, 4).map((item) => (
                 <Link key={item[0]} to="/products/$slug" params={{ slug: item[0] }}>
-                  <img src={photoUrl(item)} alt="" loading="lazy" />
+                  <ManagedImage source={photoUrl(item)} alt="" loading="lazy" />
                   <span>{item[1]}</span>
                 </Link>
               ))}

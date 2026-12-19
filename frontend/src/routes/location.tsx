@@ -6,6 +6,7 @@ import { PublicLayout } from "@/components/site/layout";
 import { companySectionsDefaults, useCompanySections } from "@/lib/platform/company-sections";
 import { locationPage } from "@/lib/platform/data";
 import { pageHead } from "@/lib/platform/metadata";
+import { ManagedImage } from "@/components/site/managed-image";
 
 export const Route = createFileRoute("/location")({
   head: () =>
@@ -64,9 +65,9 @@ function Page() {
         <div className="container-wide grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-7">
           <figure className="min-w-0">
             {contact.image && !photoUnavailable ? (
-              <img
+              <ManagedImage
                 className="aspect-[4/3] border border-border object-cover"
-                src={contact.image}
+                source={contact.image}
                 alt={isConceptImage ? locationPage.imageAlt : "Lakshmi Durga Interiors location"}
                 loading="lazy"
                 decoding="async"

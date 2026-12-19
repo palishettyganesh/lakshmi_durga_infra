@@ -1,5 +1,7 @@
 ﻿import { useEffect, useRef } from "react";
 
+import { ManagedImage } from "@/components/site/managed-image";
+
 export function ParallaxReveal() {
   const scene = useRef<HTMLElement>(null);
 
@@ -39,18 +41,18 @@ export function ParallaxReveal() {
       className="architectural-reveal"
       aria-labelledby="architectural-reveal-title"
     >
-      <img
+      <ManagedImage
         className="architectural-reveal-back"
-        src="/images/company/journey.jpg"
+        source="/images/company/journey.jpg"
         alt=""
         loading="lazy"
         decoding="async"
       />
       <div className="architectural-reveal-light" aria-hidden="true" />
       <h2 id="architectural-reveal-title">From materials to spaces.</h2>
-      <img
+      <ManagedImage
         className="architectural-reveal-front"
-        src="/images/company/materials.jpg"
+        source="/images/company/materials.jpg"
         alt=""
         loading="lazy"
         decoding="async"

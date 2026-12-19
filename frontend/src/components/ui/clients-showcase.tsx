@@ -1,6 +1,7 @@
 ﻿import { Link } from "@tanstack/react-router";
 import { ArrowRight, X } from "lucide-react";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { ManagedImage } from "@/components/site/managed-image";
 
 const clients: readonly {
   slug: string;
@@ -176,8 +177,8 @@ export function ClientsShowcase() {
             }}
           >
             <span className="clients-gallery-image" data-project={client.slug}>
-              <img
-                src={"/images/clients/" + client.slug + ".jpg"}
+              <ManagedImage
+                source={"/images/clients/" + client.slug + ".jpg"}
                 alt=""
                 width={client.width}
                 height={client.height}
@@ -214,8 +215,8 @@ export function ClientsShowcase() {
       >
         {selected && (
           <div className="clients-gallery-expanded">
-            <img
-              src={"/images/clients/" + selected.slug + ".jpg"}
+            <ManagedImage
+              source={"/images/clients/" + selected.slug + ".jpg"}
               alt=""
               width={selected.width}
               height={selected.height}

@@ -6,6 +6,7 @@ import { services, projects, company, processSteps, images } from "@/lib/platfor
 import { PublicLayout, PageHeader, ContactCTA } from "./layout";
 import { ServiceCard, ProjectCard } from "./cards";
 import { RequestForm } from "./forms";
+import { ManagedImage } from "./managed-image";
 export function AboutPage() {
   return (
     <PublicLayout>
@@ -16,7 +17,7 @@ export function AboutPage() {
       />
       <section className="section">
         <div className="container-wide intro-grid">
-          <img src={images.living} alt="Illustrative living-room design" />
+          <ManagedImage source={images.living} alt="Illustrative living-room design" />
           <div>
             <div className="eyebrow text-primary">Our philosophy</div>
             <h2>
@@ -156,7 +157,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
       <PageHeader title={s.name} kicker={s.category} description={s.description} />
       <section className="section">
         <div className="container-wide">
-          <img className="detail-image" src={s.image} alt={s.name} />
+          <ManagedImage className="detail-image" source={s.image} alt={s.name} />
           <div className="detail-grid">
             <div>
               <h2>Make it part of your space.</h2>
@@ -302,7 +303,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
       {p && (
         <section className="section">
           <div className="container-wide">
-            <img src={p.image} className="detail-image" alt={p.name} />
+            <ManagedImage source={p.image} className="detail-image" alt={p.name} />
             <div className="detail-grid">
               <div>
                 <h2>The concept</h2>
@@ -451,7 +452,7 @@ export function GalleryPage() {
                   aria-label={`Open ${g.name} photograph`}
                 >
                   <div className="image-wrap w-full">
-                    <img src={g.image} alt={g.name} loading="lazy" />
+                    <ManagedImage source={g.image} alt={g.name} loading="lazy" />
                   </div>
                 </Button>
                 <h3>{g.name}</h3>
@@ -484,7 +485,7 @@ export function GalleryPage() {
           >
             <X />
           </Button>
-          <img src={filtered[selected]?.image} alt={filtered[selected]?.name} />
+          <ManagedImage source={filtered[selected]?.image ?? images.living} alt={filtered[selected]?.name} />
           <p className="text-hero-foreground mt-4">
             {filtered[selected]?.name} · Catalogue imagery
           </p>

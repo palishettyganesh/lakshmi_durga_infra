@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { images } from "@/lib/platform/data";
 import { approveVersion, money } from "@/lib/platform/api";
 import { PublicLayout, PageHeader } from "./layout";
+import { ManagedImage } from "./managed-image";
 export function CustomerPage() {
   const [version, setVersion] = useState(2);
   const [identity, setIdentity] = useState("");
@@ -44,7 +45,7 @@ export function CustomerPage() {
                 </select>
               </label>
             </div>
-            <img src={images.living} alt="Illustrative living-room design preview" />
+            <ManagedImage source={images.living} alt="Illustrative living-room design preview" />
             <p className="sample-note mt-3">
               Illustrative render. Version comparison is a workflow prototype, not two distinct
               completed designs.

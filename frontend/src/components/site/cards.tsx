@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ManagedImage } from "./managed-image";
 import { ArrowUpRight } from "lucide-react";
 import { projects, services } from "@/lib/platform/data";
 export function ServiceCard({ service }: { service: (typeof services)[number] }) {
@@ -6,7 +7,7 @@ export function ServiceCard({ service }: { service: (typeof services)[number] })
     <article className="image-card">
       <Link to="/services/$slug" params={{ slug: service.slug }}>
         <div className="image-wrap">
-          <img src={service.image} alt={service.name} loading="lazy" />
+          <ManagedImage source={service.image} alt={service.name} loading="lazy" />
         </div>
         <div className="card-meta mt-4">
           <span>{service.category.toUpperCase()}</span>
@@ -23,7 +24,7 @@ export function ProjectCard({ project }: { project: (typeof projects)[number] })
     <article className="image-card">
       <Link to="/projects/$slug" params={{ slug: project.slug }}>
         <div className="image-wrap">
-          <img src={project.image} alt={project.name} loading="lazy" />
+          <ManagedImage source={project.image} alt={project.name} loading="lazy" />
         </div>
         <div className="card-meta mt-4">
           <span>{project.category.toUpperCase()} · DESIGN CONCEPT</span>

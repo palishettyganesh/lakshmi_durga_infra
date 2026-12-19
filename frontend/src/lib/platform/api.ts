@@ -39,7 +39,10 @@ export async function httpRequest<T>(path: string, options: RequestInit = {}): P
   if (!apiConfig.baseUrl) throw new Error("The company service is not connected yet.");
   const response = await fetch(`${apiConfig.baseUrl}${path}`, {
     ...options,
-    headers: { "Content-Type": "application/json", ...options.headers },
+    headers: {
+      ...(options.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
+      ...options.headers,
+    },
   });
   if (!response.ok) {
     const error = await response.json().catch(() => null);

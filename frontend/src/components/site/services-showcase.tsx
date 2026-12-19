@@ -8,14 +8,15 @@ import {
 } from "@/lib/platform/service-showcase";
 import { useLiveServices } from "@/lib/platform/live-services";
 import { ContactCTA, PageHeader, PublicLayout } from "./layout";
+import { ManagedImage } from "./managed-image";
 
 export function ServicePhoto({ photo }: { photo?: ServiceImage }) {
   const [failed, setFailed] = useState<string>();
   if (!photo || failed === photo.path)
     return <div className="service-image-placeholder">Photo pending approval</div>;
   return (
-    <img
-      src={photo.path}
+    <ManagedImage
+      source={photo.path}
       onError={() => setFailed(photo.path)}
       alt={photo.alt}
       loading="lazy"

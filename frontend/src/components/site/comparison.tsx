@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import before from "@/assets/apcpdcl-before.asset.json";
 import after from "@/assets/apcpdcl-after.asset.json";
+import { ManagedImage } from "./managed-image";
 export function BeforeAfter() {
   const [position, setPosition] = useState(50);
   const vars = {
@@ -20,13 +21,13 @@ export function BeforeAfter() {
           </span>
         </div>
         <div className="before-after" style={vars}>
-          <img
-            src={after.url}
+          <ManagedImage
+            source={after.url}
             alt="APCPDCL building after elevation work, as shown in the company profile"
           />
-          <img
+          <ManagedImage
             className="before original-photo"
-            src={before.url}
+            source={before.url}
             alt="APCPDCL building before elevation work, from the company profile"
           />
           <span className="compare-line" />

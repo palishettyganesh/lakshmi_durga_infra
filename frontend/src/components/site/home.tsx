@@ -8,13 +8,14 @@ import { PublicLayout } from "./layout";
 import { ProductsAndServices } from "./products";
 import { CompanySections } from "./company-sections";
 import { ParallaxReveal } from "@/components/ui/parallax-reveal";
+import { ManagedImage } from "./managed-image";
 export function HomePage() {
   const [slide, setSlide] = useState(0);
   return (
     <PublicLayout>
       <section className="hero">
-        <img
-          src={[images.living, images.kitchen, images.bedroom][slide]}
+        <ManagedImage
+          source={[images.living, images.kitchen, images.bedroom][slide] ?? images.living}
           alt="Illustrative contemporary interior with natural wood and soft ivory furnishings"
         />
         <div className="hero-content">
